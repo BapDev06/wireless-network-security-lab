@@ -1,1 +1,0 @@
-# Deauthentication, PMF và Kismet
