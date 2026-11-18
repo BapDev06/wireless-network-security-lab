@@ -1,7 +1,0 @@
-password
-123456
-admin123
-12345678
-qwertyuiop
-letmein999
-SecureP@ssw0rd2026!
