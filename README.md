@@ -1,52 +1,52 @@
 # Tấn công và phòng vệ trên mạng không dây
 
-Bài tập lớn môn **An toàn hệ thống thông tin**, thực hiện bởi nhóm **7 thành viên**.
+Bài tập lớn môn **An toàn hệ thống thông tin**, thực hiện bởi **Nhóm 2 – DH24IT01**, Khoa Công nghệ Thông tin, Trường Đại học Mở Thành phố Hồ Chí Minh.
 
-Đề tài tập trung tìm hiểu một số hình thức tấn công liên quan đến mạng không dây, mô phỏng trong môi trường máy ảo và thử nghiệm các biện pháp phòng vệ. Qua từng tình huống, nhóm ghi lại thao tác, quan sát kết quả và giải thích dựa trên dữ liệu thu được.
+**Giảng viên hướng dẫn:** ThS. Lưu Quang Phương.
 
-## Mục tiêu
+Repository lưu hướng dẫn dựng lab, báo cáo thực nghiệm, dữ liệu bắt gói và tài liệu tổng hợp của nhóm. Các phép thử được triển khai trong máy ảo với Wi-Fi mô phỏng và mạng LAN ảo do nhóm quản lý.
 
-- Tìm hiểu nguyên lý và điều kiện xảy ra của các tình huống được chọn.
-- Dựng môi trường giả lập để thực hiện thử nghiệm và demo.
-- Quan sát dấu hiệu qua bản bắt gói, log và trạng thái kết nối.
-- So sánh kết quả trước và sau khi áp dụng biện pháp phòng vệ.
-- Tổng hợp quá trình thực hiện thành báo cáo có hướng dẫn và ảnh minh chứng.
+## Nội dung thực nghiệm
 
-## Nội dung thực hiện
-
-| Nội dung | Hướng thử nghiệm và đánh giá |
+| Kịch bản | Nội dung và kết quả ghi nhận |
 | --- | --- |
-| Kiểm tra mật khẩu Wi-Fi WPA2 | Thu dữ liệu xác thực trong lab, kiểm tra bằng danh sách mật khẩu tự tạo và so sánh hai trường hợp mật khẩu yếu, mật khẩu dài ngẫu nhiên. |
-| Giả mạo khung ngắt kết nối Wi-Fi | Quan sát ảnh hưởng đến kết nối và so sánh khi tắt, bật bắt buộc tính năng bảo vệ khung quản lý PMF. |
-| ARP spoofing và HTTP/HTTPS | Mô phỏng trên mạng nội bộ ảo, theo dõi thay đổi bảng ARP và so sánh nội dung có thể quan sát khi sử dụng HTTP, HTTPS. |
-| Phân tích và kiểm tra phòng vệ | Dùng Wireshark đối chiếu bản bắt gói với log, kiểm tra lại cấu hình phòng vệ và chạy lại các bước demo. |
+| **S1 – Kiểm tra mật khẩu WPA2** | Thu handshake và kiểm tra mật khẩu bằng Aircrack-ng. Báo cáo TV3 ghi nhận tìm được mật khẩu khi ứng viên đúng có trong wordlist. Kết quả phụ thuộc capture và danh sách thử của từng lần chạy. |
+| **S2 – Deauthentication và PMF** | So sánh PMF tắt với PMF bắt buộc. Trong sáu lượt thử giả mạo bổ sung, cả ba lượt OFF đều ghi nhận Client ngắt rồi kết nối lại. Cả ba lượt ON ghi nhận Client loại bỏ khung giả mạo không được bảo vệ, duy trì kết nối và không mất gói ping trong khoảng đo. |
+| **S3 – ARP spoofing và HTTP/HTTPS** | Quan sát thay đổi ánh xạ IP–MAC, thử Static ARP và so sánh lưu lượng HTTP/HTTPS. HTTP đọc được nội dung trong capture. Capture HTTPS cập nhật ghi nhận TLS 1.3 giữa Client và Server trong mạng lab. |
 
-Phần ARP spoofing minh họa rủi ro trong mạng nội bộ sau khi thiết bị đã kết nối vào mạng. Thử nghiệm này sử dụng mạng Ethernet ảo, không đại diện cho việc tấn công trực tiếp qua sóng Wi-Fi.
+Kết quả chi tiết, cấu hình, ảnh và giới hạn của từng phép thử được trình bày trong báo cáo tương ứng. Phần phân tích Wireshark của TV6 sử dụng một số dữ liệu ban đầu. Khi đối chiếu PMF và HTTPS, cần tham chiếu thêm bộ thử giả mạo của TV4 và capture HTTPS cập nhật của TV5.
 
-## Môi trường và công cụ
+## Tài liệu trong repository
 
-Các bài Wi-Fi sử dụng radio mô phỏng trong máy ảo Linux. Bài ARP spoofing sử dụng mạng riêng giữa các máy ảo hoặc các môi trường mạng được tách biệt bên trong máy ảo.
+| Thư mục | Nội dung |
+| --- | --- |
+| [`moi-truong/`](moi-truong/) | Hướng dẫn thiết lập Kali Linux, Wi-Fi mô phỏng và bàn giao môi trường. |
+| [`kich-ban/`](kich-ban/) | Báo cáo từng kịch bản, cấu hình, script, capture và log liên quan. |
+| [`quan-ly/`](quan-ly/) | Phân công công việc và bảng theo dõi tiến độ. |
+| [`bao-cao/`](bao-cao/) | Báo cáo tổng hợp và tài liệu trình bày của nhóm. |
 
-Các công cụ dự kiến sử dụng gồm:
+## Môi trường và cách chạy lại
 
-- **mac80211_hwsim, hostapd, wpa_supplicant:** thiết lập AP và client Wi-Fi mô phỏng.
-- **Aircrack-ng:** kiểm tra mật khẩu WPA2 từ dữ liệu thu trong lab.
-- **Wireshark:** bắt gói và phân tích lưu lượng.
-- **Bettercap:** thực hiện tình huống ARP spoofing.
-- **Kismet:** thử quan sát và ghi nhận cảnh báo nếu nguồn thu mô phỏng tương thích.
+- **Nền tảng:** VMware Workstation và Kali Linux.
+- **Wi-Fi mô phỏng:** `mac80211_hwsim`, network namespace, `hostapd`, `wpa_supplicant` và `iw`.
+- **Thực nghiệm và phân tích:** Aircrack-ng, `arpspoof`, Wireshark và TShark.
+- **Dịch vụ HTTP/HTTPS:** Python, OpenSSL và `curl`.
 
-Phiên bản, cấu hình và công cụ thực tế được ghi trong hướng dẫn của từng phần.
+1. Thiết lập máy ảo và môi trường theo hướng dẫn trong [`moi-truong/`](moi-truong/).
+2. Mở báo cáo của kịch bản cần thực hiện trong [`kich-ban/`](kich-ban/) và chuẩn bị đúng các file đi kèm.
+3. Kiểm tra namespace, tên giao diện, IP, MAC và đường dẫn thực tế trước khi chạy lệnh. MAC và tên giao diện có thể thay đổi khi dựng lại lab.
+4. Thực hiện theo thứ tự trong tài liệu, lưu capture và log của lần chạy, rồi đối chiếu với kết quả được báo cáo.
 
-## Sản phẩm của đề tài
+S1 và S2 sử dụng AP–Client Wi-Fi mô phỏng. S3 sử dụng mạng LAN ảo với Client và Server trong cùng subnet. Các kết quả áp dụng trong phạm vi mô hình và điều kiện thử nghiệm đã ghi nhận.
 
-- Hướng dẫn thiết lập, khởi động và khôi phục môi trường lab.
-- Tài liệu Word của từng thành viên, trình bày từng bước và chèn ảnh kết quả tương ứng.
-- Bản bắt gói, log, cấu hình và dữ liệu thử cần thiết để đối chiếu kết quả.
-- Báo cáo tổng hợp lý thuyết, thực nghiệm, biện pháp phòng vệ và hạn chế.
-- Slide, kịch bản demo và video dự phòng từ lần chạy thực tế.
+## Thành viên và phân công
 
-## Phạm vi thử nghiệm
-
-Các thử nghiệm chỉ thực hiện trong môi trường giả lập do nhóm thiết lập, sử dụng thiết bị và dữ liệu của lab.
-
-Kết quả được cập nhật theo tiến độ thực hiện. 
+| Thành viên | Công việc chính |
+| --- | --- |
+| Ngô Nhật Tuấn | Điều phối, kiểm tra bài và tổng hợp báo cáo. |
+| Lương Thanh Tuấn | Thiết lập và bàn giao môi trường lab. |
+| Trần Gia Khiêm | S1 – Handshake và kiểm tra mật khẩu WPA2. |
+| Lê Nhân Nghĩa | S2 – Deauthentication và PMF. |
+| Huỳnh Dương Khang | S3 – ARP spoofing và HTTP/HTTPS. |
+| Nguyễn Trùng Khánh Nguyên | Phân tích gói tin bằng Wireshark. |
+| Phùng Đăng Phúc | Kiểm tra chạy lại và quay video demo. |
